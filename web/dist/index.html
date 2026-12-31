@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121314">
+  <meta name="description" content="Explore New York City subway stations and plan a route using MTA subway data.">
+  <title>Subway Lines · NYC Route Planner</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://ryanhoran.dev/" aria-label="Ryan Horan home">RH<span>.</span></a>
+    <nav class="topbar-right" aria-label="Main navigation"><a href="https://ryanhoran.dev/#work">Work</a><a href="https://github.com/horanryan/nyc-subway-route-planner">GitHub</a><a href="https://ryanhoran.dev/#contact">Contact</a></nav>
+  </header>
+  <main class="layout">
+    <section class="sidebar" aria-label="Route planner">
+      <div class="intro"><div class="eyebrow">WEB APP</div><h1>Subway<br>routes<span>.</span></h1><p>Find your way through New York City, one stop at a time.</p></div>
+      <form id="route-form" class="planner">
+        <div class="planner-head"><span>PLAN A TRIP</span><span class="planner-index">01 — 02</span></div>
+        <div class="input-wrap"><label for="origin">STARTING LOCATION</label><div class="input-row"><span class="point start-point"></span><input id="origin" autocomplete="off" placeholder="Address, place, or station" required><button type="button" class="search-button" id="search-origin" disabled>Search</button></div><button type="button" class="location-button" id="use-location">◎ Use my current location</button><div id="origin-options" class="place-options" aria-live="polite"></div></div>
+        <div class="input-wrap"><label for="destination">DESTINATION</label><div class="input-row"><span class="point end-point"></span><input id="destination" autocomplete="off" placeholder="Address, place, or station" required><button type="button" class="search-button" id="search-destination" disabled>Search</button></div><div id="destination-options" class="place-options" aria-live="polite"></div></div>
+        <p class="privacy-note">Searches go to Photon. When you plan a trip, your selected locations are sent to Valhalla for walking directions. Your location is used only when you choose it.</p>
+        <button id="submit" type="submit" disabled>Find my route <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="results-head"><span>YOUR JOURNEY</span><span id="result-count">—</span></div>
+      <div id="results" class="results" aria-live="polite"><div class="empty-icon">↗</div><h2>Ready when you are.</h2><p>Search for two places or use your current location to plan a trip.</p></div>
+      <div class="notice"><span>i</span><p><strong>Good to know</strong><br>Routes use static MTA service patterns. They don’t include schedules, live disruptions, or service changes. Confirm your trip with the MTA.</p></div>
+    </section>
+    <section class="map-section" aria-label="Subway station map">
+      <div id="map" role="application" aria-label="Interactive map of New York subway stations"></div>
+      <div class="map-label"><span>THE NETWORK</span><strong>New York City</strong><small>SUBWAY EXPLORER <i>↗</i></small></div>
+      <div class="map-hint"><span></span> STATION <span class="hint-line"></span> SUBWAY <span class="walk-line"></span> WALK</div>
+      <div id="map-error" class="map-error" hidden>Map tiles are unavailable. You can still search for a route.</div>
+    </section>
+  </main>
+  <footer><span>Ryan Horan / NYC Subway Route Planner</span><span>Static MTA data · <span id="feed-version">Loading</span></span><a href="https://ryanhoran.dev/">ryanhoran.dev ↗</a></footer>
+</body>
+</html>
